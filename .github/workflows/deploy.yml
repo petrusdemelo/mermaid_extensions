@@ -42,27 +42,34 @@ jobs:
         ls -la safari/
         ls -la shared/
 
+    - name: Run setup to populate shared directories
+      run: |
+        echo "⚙️ Copying shared/ into chrome/ and safari/..."
+        node setup.js
+        echo "✅ chrome/shared: $(ls chrome/shared/)"
+        echo "✅ safari/shared: $(ls safari/shared/)"
+
     - name: Build Chrome extension package
       run: |
         echo "🌐 Building Chrome extension..."
         mkdir -p dist
-        
+
         # Create Chrome store package
         cd chrome
         zip -r ../dist/mermaid-visualizer-chrome.zip . -x "*.DS_Store" "node_modules/*" ".git/*"
         cd ..
-        
+
         echo "✅ Chrome package created: $(ls -lh dist/mermaid-visualizer-chrome.zip)"
 
     - name: Build Safari extension package
       run: |
         echo "🦁 Building Safari extension..."
-        
+
         # Create Safari store package
         cd safari
         zip -r ../dist/mermaid-visualizer-safari.zip . -x "*.DS_Store" "node_modules/*" ".git/*"
         cd ..
-        
+
         echo "✅ Safari package created: $(ls -lh dist/mermaid-visualizer-safari.zip)"
 
     - name: Create development packages
